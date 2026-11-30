@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class UiGameManager : MonoBehaviour
 {
@@ -18,7 +19,15 @@ public class UiGameManager : MonoBehaviour
 
         stateMachine = new GameStateMachine();
 
-        ChangeState(new MainMenuState());
+        string currentScene = SceneManager.GetActiveScene().name;
+        if (currentScene == "F1" || currentScene == "F2" || currentScene == "F3")
+        {
+            ChangeState(new PlayState());
+        }
+        else
+        {
+            ChangeState(new MainMenuState());
+        }
     }
 
     private void Update()

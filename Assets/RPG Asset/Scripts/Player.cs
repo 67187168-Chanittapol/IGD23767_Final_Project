@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Player : Character
 {
@@ -46,7 +47,13 @@ public class Player : Character
 
         float moveX = Input.GetAxisRaw("Horizontal");
         float moveZ = Input.GetAxisRaw("Vertical");
-        Vector3 moveDirection = new Vector3(moveX, 0f, moveZ).normalized;
+
+        Vector3 camForward = Camera.main.transform.forward;
+        Vector3 camRight = Camera.main.transform.right;
+        camForward.y = 0f;
+        camRight.y = 0f;
+
+        Vector3 moveDirection = (camForward.normalized * moveZ + camRight.normalized * moveX).normalized;
 
         Movement(moveDirection);
         Turn(moveDirection);
@@ -107,7 +114,7 @@ public class Player : Character
         isDashing = false;
     }
 
-    // Required by EquipmentSO.cs in the base framework
+
     public void Equip(EquipmentSO equipment)
     {
         if (equipment == null) return;
@@ -115,7 +122,7 @@ public class Player : Character
         defensePoints += equipment.bonusDefense;
     }
 
-    public override void TakeDamage(int damage, Character attacker)
+    public override void TakeDamage(int damage, Character attacker = null)
     {
         if (isDashing) return;
 

@@ -25,7 +25,7 @@ public class Character : Identity, IDamageable
         Hp = MaxHp;
     }
 
-    public virtual void TakeDamage(int damage, Character attacker)
+    public virtual void TakeDamage(int damage, Character attacker = null)
     {
         int effectiveDamage = Mathf.Max(damage - defensePoints, 0);
         Hp -= effectiveDamage;
