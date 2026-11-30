@@ -20,6 +20,14 @@ public class Player : Character
     protected override void Start()
     {
         base.Start();
+
+        GameObject spawnPoint = GameObject.Find("PlayerSpawnPoint");
+        if (spawnPoint != null)
+        {
+            transform.position = spawnPoint.transform.position;
+            transform.rotation = spawnPoint.transform.rotation;
+        }
+
         controller = GetComponent<CharacterController>();
         animator = GetComponentInChildren<Animator>();
         GameManager.Instance?.UpdateHealthUI(Hp, MaxHp);
