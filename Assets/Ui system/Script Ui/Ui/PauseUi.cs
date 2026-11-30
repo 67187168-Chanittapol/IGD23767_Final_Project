@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PauseUi : MonoBehaviour
 {
@@ -7,21 +6,17 @@ public class PauseUi : MonoBehaviour
 
     public void OnPause()
     {
-        
-        uiManager.ShowPause();
+        UiGameManager.Instance?.ChangeState(new PauseState());
     }
 
     public void OnContinue()
     {
-        
-        uiManager.HidePause();
+        UiGameManager.Instance?.ChangeState(new PlayState());
     }
 
     public void OnMainMenu()
     {
-        uiManager.HidePause();
         Time.timeScale = 1f;
-        ;
-        UiGameManager.Instance.ChangeState(new MainMenuState());
+        UiGameManager.Instance?.ChangeState(new MainMenuState());
     }
 }

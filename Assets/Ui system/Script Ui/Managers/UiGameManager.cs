@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem.LowLevel;
 
 public class UiGameManager : MonoBehaviour
 {
@@ -22,20 +21,12 @@ public class UiGameManager : MonoBehaviour
         ChangeState(new MainMenuState());
     }
 
-   
-
     private void Update()
     {
         stateMachine?.Update();
-
-        if (Input.GetKeyDown(KeyCode.L))
-        {
-            OnGameOver();
-        }
-
     }
 
-    public void ChangeState(IGameState newState) 
+    public void ChangeState(IGameState newState)
     {
         stateMachine.ChangeState(newState);
     }
@@ -43,7 +34,6 @@ public class UiGameManager : MonoBehaviour
     public void OnButtonClicked()
     {
         Debug.Log("Button Clicked!");
-
         ChangeState(new PlayState());
     }
 
@@ -51,10 +41,4 @@ public class UiGameManager : MonoBehaviour
     {
         ChangeState(new GameOverState());
     }
-
-    private void TestGameOver()
-    {
-        OnGameOver();
-    }
-
 }

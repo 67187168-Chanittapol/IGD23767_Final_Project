@@ -28,5 +28,10 @@ public class CoinManager : MonoBehaviour
 
         OnCoinCountChanged?.Invoke(TotalCoins);
     }
-}
 
+    public void ResetCoins()
+    {
+        TotalCoins = 0;
+        OnCoinCountChanged?.Invoke(TotalCoins);
+    }
+}

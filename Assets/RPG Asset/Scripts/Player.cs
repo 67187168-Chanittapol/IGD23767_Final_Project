@@ -11,6 +11,11 @@ public class Player : Character
     [SerializeField] private float dashDuration = 0.2f;
     [SerializeField] private float dashCooldown = 1.5f;
 
+    [Header("Audio Clips")]
+    [SerializeField] private AudioClip dashClip;
+    [SerializeField] private AudioClip hitClip;
+    [SerializeField] private AudioClip dieClip;
+
     private CharacterController controller;
     private Animator animator;
     private Vector3 velocity;
@@ -20,6 +25,14 @@ public class Player : Character
     protected override void Start()
     {
         base.Start();
+
+        GameObject spawnPoint = GameObject.Find("PlayerSpawnPoint");
+        if (spawnPoint != null)
+        {
+            transform.position = spawnPoint.transform.position;
+            transform.rotation = spawnPoint.transform.rotation;
+        }
+
         controller = GetComponent<CharacterController>();
         animator = GetComponentInChildren<Animator>();
         GameManager.Instance?.UpdateHealthUI(Hp, MaxHp);
@@ -81,6 +94,8 @@ public class Player : Character
         lastDashTime = Time.time;
         transform.forward = direction;
 
+        AudioManager.Instance?.PlaySFX(dashClip);
+
         float elapsed = 0f;
         while (elapsed < dashDuration)
         {
@@ -107,18 +122,30 @@ public class Player : Character
         base.TakeDamage(damage, attacker);
         GameManager.Instance?.UpdateHealthUI(Hp, MaxHp);
 
-        if (Hp > 0 && animator != null)
+        if (Hp > 0)
         {
-            animator.SetTrigger("Hit");
+            AudioManager.Instance?.PlaySFX(hitClip);
+            if (animator != null)
+            {
+                animator.SetTrigger("Hit");
+            }
         }
     }
 
     public override void Die(Character attacker)
     {
+        AudioManager.Instance?.PlaySFX(dieClip);
         if (animator != null)
         {
             animator.SetBool("isDead", true);
         }
         this.enabled = false;
+        StartCoroutine(TriggerGameOverDelayed());
+    }
+
+    private IEnumerator TriggerGameOverDelayed()
+    {
+        yield return new WaitForSeconds(1.5f);
+        UiGameManager.Instance?.OnGameOver();
     }
 }
